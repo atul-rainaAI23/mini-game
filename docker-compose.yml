@@ -1,0 +1,45 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: minimalitia-postgres
+    environment:
+      POSTGRES_DB: minimalitia
+      POSTGRES_USER: minimalitia
+      POSTGRES_PASSWORD: minimalitia
+    ports:
+      - '5433:5432'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U minimalitia -d minimalitia']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    container_name: minimalitia-redis
+    ports:
+      - '6380:6379'
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  collision-service:
+    build:
+      context: ./collision-service
+    container_name: minimalitia-collision-service
+    environment:
+      PORT: 8081
+      THREADS: 2
+    ports:
+      - '8081:8081'
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  redis_data:

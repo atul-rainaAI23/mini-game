@@ -1,0 +1,84 @@
+# --- Environment / secrets ---
+.env
+.env.*
+!.env.example
+!**/.env.example
+
+# direnv
+.envrc
+.direnv/
+
+# --- Node / JavaScript / TypeScript ---
+node_modules/
+**/node_modules/
+
+# Build outputs
+/dist/
+**/dist/
+/dist-ssr/
+**/dist-ssr/
+/build/
+
+# Framework/cache artifacts
+.next/
+.out/
+.nuxt/
+.svelte-kit/
+.vite/
+.cache/
+.parcel-cache/
+.turbo/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Coverage
+coverage/
+.nyc_output/
+
+# TypeScript incremental build info
+*.tsbuildinfo
+
+# --- C / C++ / CMake (collision-service) ---
+# CMake generated
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+compile_commands.json
+
+# Build dir (common)
+/collision-service/build/
+
+# Binaries / objects
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dylib
+*.dll
+*.exe
+*.out
+
+# --- OS / Editor ---
+.DS_Store
+Thumbs.db
+
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Swap / temp
+*.swp
+*.swo
+*~
+
+# --- Docker ---
+*.pid

@@ -1,0 +1,17 @@
+{
+  "name": "minimalitia",
+  "private": true,
+  "version": "0.0.0",
+  "scripts": {
+    "server:dev": "cross-env PORT=3001 COLLISION_SERVICE_URL=http://localhost:8081 COLLISION_SERVICE_TIMEOUT_MS=25 npm --prefix server run start:dev",
+    "client:dev": "npm --prefix game-client run dev -- --host",
+    "dev": "concurrently -k -n server,client -c green,blue \"npm run server:dev\" \"npm run client:dev\"",
+    "install:all": "npm --prefix server install && npm --prefix game-client install",
+    "build:server": "npm --prefix server run build",
+    "build:client": "npm --prefix game-client run build"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "cross-env": "^7.0.3"
+  }
+}
